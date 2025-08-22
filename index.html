@@ -1889,7 +1889,7 @@
             enhanceBtn.textContent = '⏳ Enhancing...';
 
             try {
-                const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent', {
+                const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', {
                     method: 'POST',
                     headers: {
                         'x-goog-api-key': apiKey,
@@ -1898,16 +1898,47 @@
                     body: JSON.stringify({
                         contents: [{
                             parts: [{
-                                text: `Enhance this video prompt for Veo 3 model by adding:
-                                1. Detailed cinematic camera work (shots, movements, angles)
-                                2. Specific lighting and visual atmosphere
-                                3. Audio cues (dialogue in quotes, sound effects, ambient noise)
-                                4. Professional cinematography terms
-                                5. Enhanced emotional and visual details
-                                
-                                Original prompt: "${currentPrompt}"
-                                
-                                Return only the enhanced prompt, nothing else. Make it vivid, cinematic, and detailed while keeping the core idea.`
+                                text: `You are a professional cinematographer and video prompt engineer specializing in Google's Veo 3 model. Transform the following basic prompt into a cinematic masterpiece by following these specific guidelines:
+
+**CRITICAL REQUIREMENTS:**
+- Keep the CORE STORY and MAIN ACTION exactly the same
+- Maximum length: 150-200 words
+- Must include native audio elements (Veo 3 supports audio)
+- Use 16:9 aspect ratio terminology
+
+**ENHANCEMENT STRUCTURE:**
+1. **Camera Work** - Choose ONE primary technique:
+   - Close-up shots: "Extreme close-up", "Macro lens", "Intimate framing"
+   - Medium shots: "Over-the-shoulder", "Two-shot", "Medium close-up"
+   - Wide shots: "Establishing shot", "Bird's eye view", "Panoramic sweep"
+   - Movement: "Smooth dolly push-in", "Crane shot rising", "Handheld following", "Steadicam glide", "Slow zoom out"
+
+2. **Lighting & Atmosphere** - Be SPECIFIC:
+   - Time: "Golden hour magic", "Blue hour mystery", "Harsh midday sun", "Soft overcast light"
+   - Style: "Cinematic rim lighting", "Dramatic chiaroscuro", "Soft key lighting", "Neon-lit ambiance"
+   - Color: "Warm amber tones", "Cool blue shadows", "High contrast blacks", "Desaturated palette"
+
+3. **Audio Design** - ESSENTIAL for Veo 3:
+   - Dialogue: Use quotes for speech: "Hello there!", "What's happening?"
+   - Sound effects: "rustling leaves", "distant thunder", "footsteps echoing", "wind howling"
+   - Ambient: "city buzz", "forest silence", "ocean waves", "crackling fire"
+
+4. **Professional Terms**:
+   - "Cinematic depth of field", "Bokeh background", "Film grain texture"
+   - "Professional color grading", "Motion blur", "Dynamic range"
+
+5. **Emotional Enhancement**:
+   - Add mood descriptors: "tension building", "peaceful serenity", "explosive energy"
+   - Character emotions: "eyes filled with wonder", "determined expression", "nervous anticipation"
+
+**ORIGINAL PROMPT:** "${currentPrompt}"
+
+**OUTPUT FORMAT:**
+Return ONLY the enhanced cinematic prompt. No explanations, no additional text. The prompt should flow naturally and read like a professional film direction note.
+
+**EXAMPLE TRANSFORMATION:**
+Input: "A cat sitting on a table"
+Output: "Intimate close-up shot of a tabby cat perched elegantly on a rustic wooden table, soft golden hour light streaming through nearby window creating dramatic rim lighting around its fur. The cat slowly turns its head toward camera with curious green eyes, ears twitching slightly. Gentle ambient sounds of distant birds chirping and soft breeze rustling curtains. Cinematic depth of field with bokeh background, warm amber color palette, professional film grain texture."`
                             }]
                         }]
                     })
@@ -1965,7 +1996,7 @@
             enhanceBtn.textContent = '⏳ Enhancing...';
 
             try {
-                const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent', {
+                const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent', {
                     method: 'POST',
                     headers: {
                         'x-goog-api-key': apiKey,
@@ -1974,16 +2005,48 @@
                     body: JSON.stringify({
                         contents: [{
                             parts: [{
-                                text: `Enhance this image-to-video prompt for Veo 2 model by adding:
-                                1. Specific camera movements and cinematography
-                                2. Detailed lighting and atmospheric effects
-                                3. Realistic motion and physics
-                                4. Professional video production terms
-                                5. Enhanced visual and emotional details
-                                
-                                Original prompt: "${currentPrompt}"
-                                
-                                Return only the enhanced prompt, nothing else. Make it cinematic and detailed for realistic video animation.`
+                                text: `You are a professional video production specialist focusing on image-to-video animation using Google's Veo 2 model. Transform this basic animation prompt into a sophisticated, cinematic description that will create stunning realistic video from a still image.
+
+**CRITICAL REQUIREMENTS:**
+- Keep the CORE ANIMATION IDEA exactly the same
+- Focus on REALISTIC, ACHIEVABLE movements (avoid impossible physics)
+- Maximum length: 120-150 words
+- Veo 2 creates SILENT videos (no audio descriptions needed)
+- Support both 16:9 and 9:16 aspect ratios
+
+**ENHANCEMENT FRAMEWORK:**
+
+1. **Camera Dynamics** - Choose ONE main movement:
+   - "Subtle zoom in revealing details", "Gentle pan following action", "Slow pullback revealing context"
+   - "Fixed frame with dynamic subject", "Slight tilt adding drama", "Shallow depth of field shift"
+
+2. **Realistic Motion Physics**:
+   - Natural movements: "gentle sway", "gradual turn", "soft floating", "rhythmic breathing"
+   - Environmental: "leaves rustling naturally", "fabric flowing with breeze", "steam rising slowly"
+   - Character: "eyes blinking softly", "hair moving with wind", "chest rising and falling"
+
+3. **Lighting & Atmosphere**:
+   - Dynamic lighting: "shadows shifting subtly", "sunlight filtering through", "reflections dancing"
+   - Atmospheric effects: "mist swirling gently", "particles floating", "heat waves shimmering"
+   - Color dynamics: "warm tones intensifying", "cool shadows deepening", "highlights catching movement"
+
+4. **Professional Video Terms**:
+   - "Cinematic motion blur", "Natural depth of field", "Realistic physics simulation"
+   - "Organic movement patterns", "Fluid camera work", "Professional stabilization"
+
+5. **Temporal Flow**:
+   - Beginning: "Starting from stillness"
+   - Middle: "Building gentle momentum" 
+   - End: "Settling into new pose" or "Continuing natural cycle"
+
+**ORIGINAL PROMPT:** "${currentPrompt}"
+
+**OUTPUT FORMAT:**
+Return ONLY the enhanced animation prompt. No explanations, no bullet points. Write it as a single flowing paragraph that describes realistic, achievable animation from the uploaded image.
+
+**EXAMPLE TRANSFORMATION:**
+Input: "The person walks forward"
+Output: "Cinematic medium shot as the person takes slow, deliberate steps forward with natural walking rhythm, camera gently tracking the movement with slight handheld stabilization. Soft natural lighting creates realistic shadows that shift with each step, clothing flowing naturally with body movement. Professional depth of field keeps focus on the subject while background subtly blurs, warm color palette with gentle motion blur on moving elements creating organic, lifelike animation that flows smoothly from the original pose."`
                             }]
                         }]
                     })
